@@ -11,8 +11,8 @@ rm -rf /usr/etc
 
 # Install utilities
 dnf5 -y install \
+  docker-compose \
   firewalld \
-  podman-compose \
   smartmontools \
   tailscale
 
@@ -30,9 +30,8 @@ depmod -a "$(rpm -qa kernel --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')"
 echo "zfs" > /etc/modules-load.d/zfs.conf
 
 # Setup services
-systemctl disable docker.socket
-systemctl disable zincati.service
 systemctl enable rpm-ostreed-automatic.timer
+systemctl disable zincati.service
 
 # Copy system files
 cp -af /ctx/system_files/. /
