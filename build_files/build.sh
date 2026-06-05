@@ -14,10 +14,7 @@ dnf5 -y install \
   docker-compose \
   firewalld \
   smartmontools \
-  tailscale \
-  libguestfs-tools \
-  libvirt-daemon-kvm \
-  virt-install
+  tailscale
 
 # Install Nvidia
 dnf5 -y install /tmp/akmods-nvidia/ublue-os/ublue-os-nvidia*.rpm
