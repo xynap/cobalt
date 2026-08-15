@@ -16,13 +16,6 @@ dnf5 -y install \
   smartmontools \
   tailscale
 
-# Install Nvidia
-dnf5 -y install /tmp/akmods-nvidia/ublue-os/ublue-os-nvidia*.rpm
-dnf5 config-manager setopt fedora-nvidia.enabled=1 nvidia-container-toolkit.enabled=1
-dnf5 -y install /tmp/akmods-nvidia/kmods/kmod-nvidia*.rpm
-dnf5 -y install nvidia-container-toolkit nvidia-driver-cuda
-dnf5 config-manager setopt fedora-nvidia.enabled=0 nvidia-container-toolkit.enabled=0
-
 # Install ZFS
 dnf5 -y install /tmp/akmods-zfs/kmods/zfs/*.rpm
 dnf5 -y install /tmp/akmods-zfs/kmods/zfs/other/zfs-dracut-*.rpm
