@@ -13,6 +13,7 @@ rm -rf /usr/etc
 dnf5 -y install \
   docker-compose \
   firewalld \
+  restic \
   smartmontools \
   tailscale
 
