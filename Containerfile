@@ -4,8 +4,8 @@ COPY build_files /build_files
 COPY system_files /system_files
 
 # akmods
-FROM ghcr.io/ublue-os/akmods:coreos-stable-44 AS akmods-common
-FROM ghcr.io/ublue-os/akmods-zfs:coreos-stable-44 AS akmods-zfs
+FROM ghcr.io/ublue-os/akmods:coreos-stable-45 AS akmods-common
+FROM ghcr.io/ublue-os/akmods-zfs:coreos-stable-45 AS akmods-zfs
 
 # Base Image
 FROM quay.io/fedora/fedora-coreos:stable

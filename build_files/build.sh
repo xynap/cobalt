@@ -18,6 +18,10 @@ dnf5 -y install \
   smartmontools \
   tailscale
 
+# Install Rex
+dnf5 config-manager addrepo --from-repofile=https://pkgs.superlogical.com/rex/rex.repo
+dnf5 -y install --from-repo=rex rex
+
 # Install ZFS
 dnf5 -y install /tmp/akmods-zfs/kmods/zfs/*.rpm
 dnf5 -y install /tmp/akmods-zfs/kmods/zfs/other/zfs-dracut-*.rpm
@@ -33,4 +37,8 @@ cp -af /ctx/system_files/. /
 
 # Clean up
 dnf5 clean all
-rm -rf /var/lib/dnf /var/lib/tailscale
+rm -rf \
+  /run/dnf \
+  /run/selinux-policy \
+  /var/lib/dnf \
+  /var/lib/tailscale
