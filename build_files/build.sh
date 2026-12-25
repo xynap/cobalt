@@ -14,6 +14,7 @@ dnf5 -y install \
   docker-compose \
   firewalld \
   nfs-utils \
+  nut \
   restic \
   smartmontools \
   tailscale
@@ -39,6 +40,7 @@ cp -af /ctx/system_files/. /
 dnf5 clean all
 rm -rf \
   /run/dnf \
+  /run/nut \
   /run/selinux-policy \
   /var/lib/dnf \
   /var/lib/tailscale
