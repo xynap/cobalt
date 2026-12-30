@@ -26,7 +26,17 @@ dnf5 -y install --from-repo=rex rex
 # Install ZFS
 dnf5 -y install /tmp/akmods-zfs/kmods/zfs/*.rpm
 dnf5 -y install /tmp/akmods-zfs/kmods/zfs/other/zfs-dracut-*.rpm
-depmod -a "$(rpm -qa kernel --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}')"
+while IFS= read -r kernel; do
+  depmod -a "$kernel"
+  if ! vermagic=$(modinfo -k "$kernel" -F vermagic zfs); then
+    echo "Cannot find ZFS module for kernel $kernel" >&2
+    exit 1
+  fi
+  if [[ ${vermagic%% *} != "$kernel" ]]; then
+    echo "ZFS module mismatch: expected $kernel, got $vermagic" >&2
+    exit 1
+  fi
+done <<< "$(rpm -q kernel-core --queryformat '%{VERSION}-%{RELEASE}.%{ARCH}\n')"
 echo "zfs" > /etc/modules-load.d/zfs.conf
 
 # Setup services
